@@ -21,10 +21,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: 'latest'
                   coverage: none
@@ -67,7 +67,7 @@ jobs:
         strategy:
             matrix:
                 php: ['8.4', '8.3', '8.2', '8.1', '8.0', '7.4']
-                wp: ['latest']
+                wp: ['latest', '7.2-RC3']
                 coverage: [false]
                 experimental: [false]
                 include:
@@ -98,10 +98,10 @@ jobs:
 
         steps:
             - name: Checkout
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: ${{ matrix.php }}
                   extensions: mysql
@@ -154,7 +154,7 @@ jobs:
               if: ${{ matrix.coverage }}
 
             - name: Upload code coverage report
-              uses: codecov/codecov-action@v7.1.1
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   file: coverage.xml
                   flags: ${{ matrix.wp == 'trunk' && 'trunk,unit' || 'default'  }}
@@ -162,7 +162,7 @@ jobs:
               if: ${{ matrix.coverage }}
 
             - name: Upload code coverage report
-              uses: codecov/codecov-action@v7.1.1
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   file: coverage-integration.xml
                   flags: ${{ matrix.wp == 'trunk' && 'trunk,integration' || 'integration'  }}
@@ -170,7 +170,7 @@ jobs:
               if: ${{ matrix.coverage }}
 
             - name: Upload code coverage report
-              uses: codecov/codecov-action@v7.1.1
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
               with:
                   file: coverage-integration-multisite.xml
                   flags: ${{ matrix.wp == 'trunk' && 'trunk,multisite' || 'multisite'  }}
@@ -198,13 +198,13 @@ jobs:
 
         steps:
             - name: Checkout
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   repository: 'wordpress/wordpress-develop'
                   ref: ${{ matrix.wp }}
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
+              uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
               with:
                   php-version: 'latest'
                   extensions: mysql
@@ -237,7 +237,7 @@ jobs:
                   DB_HOST: 127.0.0.1:${{ job.services.mysql.ports['3306'] }}
 
             - name: Checkout Performant Translations
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   path: 'src/wp-content/plugins/performant-translations'
 
