@@ -13,8 +13,7 @@ tools
 vendor
 .distignore
 .editorconfig
-.eslintignore
-.eslintrc
+eslint.config.js
 .gitattributes
 .gitignore
 .nvmrc
