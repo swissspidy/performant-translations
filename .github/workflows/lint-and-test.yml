@@ -67,7 +67,7 @@ jobs:
         strategy:
             matrix:
                 php: ['8.4', '8.3', '8.2', '8.1', '8.0', '7.4']
-                wp: ['latest', '7.2-RC3']
+                wp: ['latest']
                 coverage: [false]
                 experimental: [false]
                 include:
