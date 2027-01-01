@@ -30,7 +30,7 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
                   REPO: ${{ github.repository }}
-                  GH_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     # If anyone other than Dependabot pushes to a Dependabot PR, turn off any
     # auto-merge that an earlier run enabled, so the human change gets a review.
@@ -48,4 +48,4 @@ jobs:
                   fi
               env:
                   PR_URL: ${{ github.event.pull_request.html_url }}
-                  GH_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
